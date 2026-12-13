@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVerse · Discover Cinema</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+  <!-- Navbar (Authenticated) -->
+  <nav class="navbar bg-base-200/95 backdrop-blur border-b border-base-300 sticky top-0 z-40 px-4 lg:px-8">
+    <div class="navbar-start">
+      <div class="dropdown lg:hidden">
+        <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+          </svg>
+        </div>
+        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-50 p-2 shadow-2xl bg-base-200 rounded-box w-52 border border-base-300">
+          <li><a href="home.html" class="font-semibold text-primary">Movies</a></li>
+          <li><a href="actors.html" class="font-medium hover:text-primary transition">Actors</a></li>
+          <li><a href="my-reviews.html" class="font-medium hover:text-primary transition">My Reviews</a></li>
+        </ul>
+      </div>
+      <a href="home.html" class="flex items-center gap-2 group">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-content font-black shadow-md shadow-primary/30 group-hover:scale-105 transition">
+          🎬
+        </span>
+        <span class="font-black text-xl tracking-tight text-base-content">
+          Cine<span class="text-primary">Verse</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="navbar-center hidden lg:flex">
+      <ul class="menu menu-horizontal px-1 gap-4">
+        <li><a href="home.html" class="text-primary font-semibold border-b-2 border-primary rounded-none">Movies</a></li>
+        <li><a href="actors.html" class="font-medium hover:text-primary transition">Actors</a></li>
+        <li><a href="my-reviews.html" class="font-medium hover:text-primary transition">My Reviews</a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-end">
+      <div class="flex items-center gap-3">
+        <div class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar avatar-placeholder border border-base-content/20">
+            <div class="w-10 rounded-full bg-primary/20 text-primary font-bold">
+              <span>JD</span>
+            </div>
+          </div>
+          <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-50 p-2 shadow-2xl bg-base-200 rounded-box w-52 border border-base-300">
+            <li class="menu-title px-4 py-2 border-b border-base-300 mb-1">
+              <span class="text-xs uppercase tracking-wider text-base-content/60">Signed in as</span>
+              <p class="font-bold text-base-content text-sm truncate">john_doe</p>
+            </li>
+            <li><a href="home.html">Browse Movies</a></li>
+            <li><a href="actors.html">Browse Actors</a></li>
+            <li><a href="my-reviews.html">My Reviews</a></li>
+            <div class="divider my-1"></div>
+            <li>
+              <form action="#" method="POST" class="p-0">
+                <button type="submit" class="w-full flex items-center gap-2 px-3 py-1.5 text-error hover:bg-error/10 rounded-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  Logout
+                </button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- Hero Banner -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-base-300 via-base-200 to-base-300 border border-base-content/10 p-8 sm:p-12 shadow-2xl">
+      <div class="max-w-2xl space-y-4">
+        <span class="badge badge-primary font-semibold tracking-wider uppercase text-xs">Film Archive</span>
+        <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-base-content">
+          Explore Cinema &amp; Casts
+        </h1>
+        <p class="text-base-content/70 text-base sm:text-lg">
+          Browse comprehensive film details, uncover talented actors, and read authentic community reviews.
+        </p>
+        <div class="pt-2">
+          <label for="add-movie-modal" class="btn btn-primary gap-2 shadow-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Add New Movie
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="flex flex-col sm:flex-row gap-4 items-center justify-between bg-base-200/60 p-4 rounded-xl border border-base-300">
+      <form action="home.html" method="GET" class="flex flex-wrap flex-1 gap-3 w-full">
+        <label class="input flex-1 min-w-[200px]">
+          <svg class="w-5 h-5 text-base-content/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" name="search" placeholder="Search movie title..." class="grow" />
+        </label>
+
+        <select name="actor" class="select min-w-[180px]">
+          <option value="">All Actors</option>
+          <option value="1">Leonardo DiCaprio</option>
+          <option value="2">Cillian Murphy</option>
+          <option value="3">Matthew McConaughey</option>
+          <option value="4">Florence Pugh</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a href="home.html" class="btn btn-ghost">Reset</a>
+      </form>
+    </div>
+
+    <!-- Movies Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <!-- Movie Card 1 -->
+      <div class="card bg-base-200 border border-base-300 shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col h-full overflow-hidden">
+        <figure class="relative aspect-[2/3] overflow-hidden bg-base-300">
+          <img src="https://picsum.photos/seed/inception/400/600" alt="Inception" class="w-full h-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+          <span class="absolute top-3 right-3 badge badge-primary font-bold shadow-md">2010</span>
+        </figure>
+        <div class="card-body p-4 flex flex-col justify-between flex-1">
+          <div class="space-y-2">
+            <div class="flex flex-wrap gap-1">
+              <span class="badge badge-neutral badge-xs">Action</span>
+              <span class="badge badge-neutral badge-xs">Sci-Fi</span>
+            </div>
+            <h2 class="card-title text-lg font-bold leading-tight line-clamp-1" title="Inception">Inception</h2>
+            <p class="text-xs text-base-content/60">Dir. <span class="font-medium text-base-content/80">Christopher Nolan</span></p>
+            <p class="text-xs text-base-content/70 line-clamp-2">
+              A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO.
+            </p>
+          </div>
+          <div class="card-actions pt-3 mt-auto">
+            <a href="movie.html" class="btn btn-primary btn-sm w-full font-semibold">View Movie</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Movie Card 2 -->
+      <div class="card bg-base-200 border border-base-300 shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col h-full overflow-hidden">
+        <figure class="relative aspect-[2/3] overflow-hidden bg-base-300">
+          <img src="https://picsum.photos/seed/interstellar/400/600" alt="Interstellar" class="w-full h-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+          <span class="absolute top-3 right-3 badge badge-primary font-bold shadow-md">2014</span>
+        </figure>
+        <div class="card-body p-4 flex flex-col justify-between flex-1">
+          <div class="space-y-2">
+            <div class="flex flex-wrap gap-1">
+              <span class="badge badge-neutral badge-xs">Adventure</span>
+              <span class="badge badge-neutral badge-xs">Sci-Fi</span>
+            </div>
+            <h2 class="card-title text-lg font-bold leading-tight line-clamp-1" title="Interstellar">Interstellar</h2>
+            <p class="text-xs text-base-content/60">Dir. <span class="font-medium text-base-content/80">Christopher Nolan</span></p>
+            <p class="text-xs text-base-content/70 line-clamp-2">
+              When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot is tasked to pilot a spacecraft along with a team of researchers to find a new planet for humans.
+            </p>
+          </div>
+          <div class="card-actions pt-3 mt-auto">
+            <a href="movie.html" class="btn btn-primary btn-sm w-full font-semibold">View Movie</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Movie Card 3 -->
+      <div class="card bg-base-200 border border-base-300 shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col h-full overflow-hidden">
+        <figure class="relative aspect-[2/3] overflow-hidden bg-base-300">
+          <img src="https://picsum.photos/seed/oppenheimer/400/600" alt="Oppenheimer" class="w-full h-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+          <span class="absolute top-3 right-3 badge badge-primary font-bold shadow-md">2023</span>
+        </figure>
+        <div class="card-body p-4 flex flex-col justify-between flex-1">
+          <div class="space-y-2">
+            <div class="flex flex-wrap gap-1">
+              <span class="badge badge-neutral badge-xs">Biography</span>
+              <span class="badge badge-neutral badge-xs">Drama</span>
+            </div>
+            <h2 class="card-title text-lg font-bold leading-tight line-clamp-1" title="Oppenheimer">Oppenheimer</h2>
+            <p class="text-xs text-base-content/60">Dir. <span class="font-medium text-base-content/80">Christopher Nolan</span></p>
+            <p class="text-xs text-base-content/70 line-clamp-2">
+              The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during World War II.
+            </p>
+          </div>
+          <div class="card-actions pt-3 mt-auto">
+            <a href="movie.html" class="btn btn-primary btn-sm w-full font-semibold">View Movie</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Movie Card 4 -->
+      <div class="card bg-base-200 border border-base-300 shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col h-full overflow-hidden">
+        <figure class="relative aspect-[2/3] overflow-hidden bg-base-300">
+          <img src="https://picsum.photos/seed/darkknight/400/600" alt="The Dark Knight" class="w-full h-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+          <span class="absolute top-3 right-3 badge badge-primary font-bold shadow-md">2008</span>
+        </figure>
+        <div class="card-body p-4 flex flex-col justify-between flex-1">
+          <div class="space-y-2">
+            <div class="flex flex-wrap gap-1">
+              <span class="badge badge-neutral badge-xs">Action</span>
+              <span class="badge badge-neutral badge-xs">Crime</span>
+            </div>
+            <h2 class="card-title text-lg font-bold leading-tight line-clamp-1" title="The Dark Knight">The Dark Knight</h2>
+            <p class="text-xs text-base-content/60">Dir. <span class="font-medium text-base-content/80">Christopher Nolan</span></p>
+            <p class="text-xs text-base-content/70 line-clamp-2">
+              When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.
+            </p>
+          </div>
+          <div class="card-actions pt-3 mt-auto">
+            <a href="movie.html" class="btn btn-primary btn-sm w-full font-semibold">View Movie</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State (use in Blade @empty)
+      <div class="col-span-full py-16 text-center bg-base-200/50 rounded-2xl border border-dashed border-base-300">
+        <span class="text-4xl">🍿</span>
+        <h3 class="mt-3 text-lg font-bold">No movies found</h3>
+        <p class="text-sm text-base-content/60 mt-1">Try adjusting your search criteria or add a new movie.</p>
+      </div>
+      -->
+    </div>
+  </main>
+
+  <!-- Add Movie Modal (DaisyUI Checkbox Modal - Zero JS) -->
+  <input type="checkbox" id="add-movie-modal" class="modal-toggle" />
+  <div class="modal" role="dialog">
+    <div class="modal-box max-w-2xl bg-base-200 border border-base-300 shadow-2xl">
+      <h3 class="font-bold text-2xl mb-4">Add New Movie</h3>
+      <form action="#" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Title *</legend>
+            <input type="text" name="title" required class="input w-full" placeholder="e.g. Interstellar" />
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Year *</legend>
+            <input type="number" name="year" required min="1888" max="2100" class="input w-full" placeholder="e.g. 2014" />
+          </fieldset>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Director *</legend>
+            <input type="text" name="director" required class="input w-full" placeholder="e.g. Christopher Nolan" />
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Genres (comma-separated) *</legend>
+            <input type="text" name="genres" required class="input w-full" placeholder="Sci-Fi, Adventure, Drama" />
+          </fieldset>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">YouTube Trailer Link *</legend>
+          <input type="url" name="trailer_link" required class="input w-full" placeholder="https://www.youtube.com/watch?v=..." />
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Description *</legend>
+          <textarea name="description" required rows="3" class="textarea w-full" placeholder="Short movie summary..."></textarea>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Cast / Actors</legend>
+          <div class="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-3 bg-base-300/50 rounded-lg border border-base-300">
+            <label class="cursor-pointer flex items-center gap-2 bg-base-100 px-3 py-1.5 rounded-lg border border-base-300 hover:border-primary">
+              <input type="checkbox" name="actors[]" value="1" class="checkbox checkbox-xs checkbox-primary" />
+              <span class="text-xs">Leonardo DiCaprio</span>
+            </label>
+            <label class="cursor-pointer flex items-center gap-2 bg-base-100 px-3 py-1.5 rounded-lg border border-base-300 hover:border-primary">
+              <input type="checkbox" name="actors[]" value="2" class="checkbox checkbox-xs checkbox-primary" />
+              <span class="text-xs">Cillian Murphy</span>
+            </label>
+            <label class="cursor-pointer flex items-center gap-2 bg-base-100 px-3 py-1.5 rounded-lg border border-base-300 hover:border-primary">
+              <input type="checkbox" name="actors[]" value="3" class="checkbox checkbox-xs checkbox-primary" />
+              <span class="text-xs">Matthew McConaughey</span>
+            </label>
+            <label class="cursor-pointer flex items-center gap-2 bg-base-100 px-3 py-1.5 rounded-lg border border-base-300 hover:border-primary">
+              <input type="checkbox" name="actors[]" value="4" class="checkbox checkbox-xs checkbox-primary" />
+              <span class="text-xs">Florence Pugh</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Poster Image</legend>
+          <input type="file" name="image" accept="image/*" class="file-input w-full" />
+        </fieldset>
+
+        <div class="modal-action">
+          <label for="add-movie-modal" class="btn btn-ghost">Cancel</label>
+          <button type="submit" class="btn btn-primary">Save Movie</button>
+        </div>
+      </form>
+    </div>
+    <label class="modal-backdrop" for="add-movie-modal">Close</label>
+  </div>
+</body>
+</html>

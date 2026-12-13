@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inception · CineVerse</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+  <!-- Navbar (Authenticated) -->
+  <nav class="navbar bg-base-200/95 backdrop-blur border-b border-base-300 sticky top-0 z-40 px-4 lg:px-8">
+    <div class="navbar-start">
+      <div class="dropdown lg:hidden">
+        <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+          </svg>
+        </div>
+        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-50 p-2 shadow-2xl bg-base-200 rounded-box w-52 border border-base-300">
+          <li><a href="home.html" class="font-medium hover:text-primary transition">Movies</a></li>
+          <li><a href="actors.html" class="font-medium hover:text-primary transition">Actors</a></li>
+          <li><a href="my-reviews.html" class="font-medium hover:text-primary transition">My Reviews</a></li>
+        </ul>
+      </div>
+      <a href="home.html" class="flex items-center gap-2 group">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-content font-black shadow-md shadow-primary/30 group-hover:scale-105 transition">
+          🎬
+        </span>
+        <span class="font-black text-xl tracking-tight text-base-content">
+          Cine<span class="text-primary">Verse</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="navbar-center hidden lg:flex">
+      <ul class="menu menu-horizontal px-1 gap-4">
+        <li><a href="home.html" class="font-medium hover:text-primary transition">Movies</a></li>
+        <li><a href="actors.html" class="font-medium hover:text-primary transition">Actors</a></li>
+        <li><a href="my-reviews.html" class="font-medium hover:text-primary transition">My Reviews</a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-end">
+      <div class="flex items-center gap-3">
+        <div class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar avatar-placeholder border border-base-content/20">
+            <div class="w-10 rounded-full bg-primary/20 text-primary font-bold">
+              <span>JD</span>
+            </div>
+          </div>
+          <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-50 p-2 shadow-2xl bg-base-200 rounded-box w-52 border border-base-300">
+            <li class="menu-title px-4 py-2 border-b border-base-300 mb-1">
+              <span class="text-xs uppercase tracking-wider text-base-content/60">Signed in as</span>
+              <p class="font-bold text-base-content text-sm truncate">john_doe</p>
+            </li>
+            <li><a href="home.html">Browse Movies</a></li>
+            <li><a href="actors.html">Browse Actors</a></li>
+            <li><a href="my-reviews.html">My Reviews</a></li>
+            <div class="divider my-1"></div>
+            <li>
+              <form action="#" method="POST" class="p-0">
+                <button type="submit" class="w-full flex items-center gap-2 px-3 py-1.5 text-error hover:bg-error/10 rounded-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  Logout
+                </button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <!-- Breadcrumbs & Actions -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="breadcrumbs text-sm">
+        <ul>
+          <li><a href="home.html">Movies</a></li>
+          <li class="text-primary font-semibold truncate max-w-xs">Inception</li>
+        </ul>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="edit-movie-modal" class="btn btn-outline btn-sm">Edit Movie</label>
+        <label for="delete-movie-modal" class="btn btn-error btn-outline btn-sm">Delete Movie</label>
+      </div>
+    </div>
+
+    <!-- Movie Hero Card -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 bg-base-200 border border-base-300 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <!-- Poster -->
+      <div class="aspect-[2/3] rounded-2xl overflow-hidden shadow-2xl bg-base-300">
+        <img src="https://picsum.photos/seed/inception/400/600" alt="Inception Poster" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Details -->
+      <div class="md:col-span-2 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge badge-primary font-bold text-sm px-3 py-1">2010</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="badge badge-outline text-xs">Action</span>
+              <span class="badge badge-outline text-xs">Sci-Fi</span>
+              <span class="badge badge-outline text-xs">Thriller</span>
+            </div>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-base-content">Inception</h1>
+
+          <p class="text-sm text-base-content/70">
+            Directed by <span class="font-semibold text-base-content">Christopher Nolan</span>
+          </p>
+
+          <div class="p-4 bg-base-300/60 rounded-2xl border border-base-300">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-base-content/60 mb-2">Overview</h3>
+            <p class="text-base-content/90 leading-relaxed text-sm sm:text-base">
+              A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO, but his tragic past may doom the project and his team to disaster.
+            </p>
+          </div>
+        </div>
+
+        <!-- Average Score Stat -->
+        <div class="stats bg-base-300 border border-base-content/10 shadow">
+          <div class="stat py-3 px-5">
+            <div class="stat-figure text-primary">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            </div>
+            <div class="stat-title text-xs">Community Rating</div>
+            <div class="stat-value text-2xl text-primary font-black">9.0/10</div>
+            <div class="stat-desc">2 reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trailer Section -->
+    <div class="space-y-4">
+      <h2 class="text-2xl font-black">Watch Trailer</h2>
+      <div class="aspect-video w-full rounded-2xl overflow-hidden border border-base-300 shadow-xl bg-black">
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/YoHD9XEInc0"
+          title="Inception Trailer"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Cast Section -->
+    <div class="space-y-4">
+      <h2 class="text-2xl font-black">Featured Cast</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <a href="actor.html" class="card bg-base-300 border border-base-content/10 shadow-sm hover:border-primary transition group text-center p-3 rounded-2xl">
+          <figure class="aspect-square rounded-xl overflow-hidden mb-2 bg-base-200">
+            <img src="https://picsum.photos/seed/leo/300/300" alt="Leonardo DiCaprio" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </figure>
+          <p class="font-bold text-xs truncate group-hover:text-primary transition">Leonardo DiCaprio</p>
+        </a>
+
+        <a href="actor.html" class="card bg-base-300 border border-base-content/10 shadow-sm hover:border-primary transition group text-center p-3 rounded-2xl">
+          <figure class="aspect-square rounded-xl overflow-hidden mb-2 bg-base-200">
+            <img src="https://picsum.photos/seed/cillian/300/300" alt="Cillian Murphy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </figure>
+          <p class="font-bold text-xs truncate group-hover:text-primary transition">Cillian Murphy</p>
+        </a>
+
+        <a href="actor.html" class="card bg-base-300 border border-base-content/10 shadow-sm hover:border-primary transition group text-center p-3 rounded-2xl">
+          <figure class="aspect-square rounded-xl overflow-hidden mb-2 bg-base-200">
+            <img src="https://picsum.photos/seed/tomhardy/300/300" alt="Tom Hardy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          </figure>
+          <p class="font-bold text-xs truncate group-hover:text-primary transition">Tom Hardy</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="space-y-6 pt-4 border-t border-base-300">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-black">Community Reviews</h2>
+        <span class="badge badge-primary font-bold">2 Reviews</span>
+      </div>
+
+      <!-- Add Review Form (Authenticated) -->
+      <div class="bg-base-200 border border-base-300 p-6 rounded-2xl shadow-md">
+        <h3 class="font-bold text-lg mb-3">Add Your Review</h3>
+        <form action="#" method="POST" class="space-y-4">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Rating (0 - 10) *</legend>
+            <input type="number" name="number" min="0" max="10" required class="input w-full" placeholder="e.g. 9" />
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Comment (optional)</legend>
+            <textarea name="comment" rows="3" class="textarea w-full" placeholder="What did you think of the film?"></textarea>
+          </fieldset>
+          <button type="submit" class="btn btn-primary btn-sm">Post Review</button>
+        </form>
+      </div>
+
+      <!-- Reviews List -->
+      <div class="space-y-4">
+        <!-- Review 1 (Owned by current user) -->
+        <div class="bg-base-200 border border-base-300 p-5 rounded-2xl shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="avatar avatar-placeholder">
+                <div class="w-9 h-9 rounded-full bg-primary/20 text-primary font-bold text-xs">
+                  <span>JD</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-base-content">john_doe</p>
+                <p class="text-xs text-base-content/50">Oct 26, 2026</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="badge badge-primary font-black px-3 py-2 text-sm">★ 9/10</span>
+              <label for="edit-review-modal" class="btn btn-ghost btn-xs">Edit</label>
+              <label for="delete-review-modal" class="btn btn-ghost btn-xs text-error">Delete</label>
+            </div>
+          </div>
+          <p class="text-sm text-base-content/80 leading-relaxed pl-12">
+            One of the best sci-fi movies ever made. Hans Zimmer's score and the layered dream architecture never get old.
+          </p>
+        </div>
+
+        <!-- Review 2 (Another user) -->
+        <div class="bg-base-200 border border-base-300 p-5 rounded-2xl shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="avatar avatar-placeholder">
+                <div class="w-9 h-9 rounded-full bg-primary/20 text-primary font-bold text-xs">
+                  <span>SA</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-base-content">sarah_ahmed</p>
+                <p class="text-xs text-base-content/50">Oct 20, 2026</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="badge badge-primary font-black px-3 py-2 text-sm">★ 9/10</span>
+            </div>
+          </div>
+          <p class="text-sm text-base-content/80 leading-relaxed pl-12">
+            Mind-bending plot with incredible practical effects. That spinning top ending still sparks debate.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit Movie Modal -->
+  <input type="checkbox" id="edit-movie-modal" class="modal-toggle" />
+  <div class="modal" role="dialog">
+    <div class="modal-box max-w-2xl bg-base-200 border border-base-300 shadow-2xl">
+      <h3 class="font-bold text-2xl mb-4">Edit Movie</h3>
+      <form action="#" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Title</legend>
+            <input type="text" name="title" value="Inception" required class="input w-full" />
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Year</legend>
+            <input type="number" name="year" value="2010" required min="1888" max="2100" class="input w-full" />
+          </fieldset>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Director</legend>
+            <input type="text" name="director" value="Christopher Nolan" required class="input w-full" />
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend">Genres (comma-separated)</legend>
+            <input type="text" name="genres" value="Action, Sci-Fi, Thriller" required class="input w-full" />
+          </fieldset>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">YouTube Trailer Link</legend>
+          <input type="url" name="trailer_link" value="https://www.youtube.com/watch?v=YoHD9XEInc0" required class="input w-full" />
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Description</legend>
+          <textarea name="description" required rows="3" class="textarea w-full">A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO.</textarea>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Cast / Actors</legend>
+          <div class="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-3 bg-base-300/50 rounded-lg border border-base-300">
+            <label class="cursor-pointer flex items-center gap-2 bg-base-100 px-3 py-1.5 rounded-lg border border-base-300 hover:border-primary">
+              <input type="checkbox" name="actors[]" value="1" checked class="checkbox checkbox-xs checkbox-primary" />
+              <span class="text-xs">Leonardo DiCaprio</span>
+            </label>
+            <label class="cursor-pointer flex items-center gap-2 bg-base-100 px-3 py-1.5 rounded-lg border border-base-300 hover:border-primary">
+              <input type="checkbox" name="actors[]" value="2" checked class="checkbox checkbox-xs checkbox-primary" />
+              <span class="text-xs">Cillian Murphy</span>
+            </label>
+            <label class="cursor-pointer flex items-center gap-2 bg-base-100 px-3 py-1.5 rounded-lg border border-base-300 hover:border-primary">
+              <input type="checkbox" name="actors[]" value="3" class="checkbox checkbox-xs checkbox-primary" />
+              <span class="text-xs">Matthew McConaughey</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Poster Image (Leave empty to keep existing)</legend>
+          <input type="file" name="image" accept="image/*" class="file-input w-full" />
+        </fieldset>
+
+        <div class="modal-action">
+          <label for="edit-movie-modal" class="btn btn-ghost">Cancel</label>
+          <button type="submit" class="btn btn-primary">Update Movie</button>
+        </div>
+      </form>
+    </div>
+    <label class="modal-backdrop" for="edit-movie-modal">Close</label>
+  </div>
+
+  <!-- Confirm Delete Movie Modal -->
+  <input type="checkbox" id="delete-movie-modal" class="modal-toggle" />
+  <div class="modal" role="dialog">
+    <div class="modal-box bg-base-200 border border-base-300 shadow-2xl max-w-sm">
+      <h3 class="font-bold text-lg text-error flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        Delete Movie
+      </h3>
+      <p class="py-3 text-sm text-base-content/80">
+        Are you sure you want to delete this movie? All associated reviews will also be removed.
+      </p>
+      <div class="modal-action">
+        <label for="delete-movie-modal" class="btn btn-ghost btn-sm">Cancel</label>
+        <form action="#" method="POST">
+          <button type="submit" class="btn btn-error btn-sm">Delete</button>
+        </form>
+      </div>
+    </div>
+    <label class="modal-backdrop" for="delete-movie-modal">Close</label>
+  </div>
+
+  <!-- Edit Review Modal -->
+  <input type="checkbox" id="edit-review-modal" class="modal-toggle" />
+  <div class="modal" role="dialog">
+    <div class="modal-box bg-base-200 border border-base-300 shadow-2xl">
+      <h3 class="font-bold text-xl mb-4">Edit Review</h3>
+      <form action="#" method="POST" class="space-y-4">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Rating (0 - 10)</legend>
+          <input type="number" name="number" value="9" min="0" max="10" required class="input w-full" />
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Comment (optional)</legend>
+          <textarea name="comment" rows="3" class="textarea w-full">One of the best sci-fi movies ever made. Hans Zimmer's score and the layered dream architecture never get old.</textarea>
+        </fieldset>
+        <div class="modal-action">
+          <label for="edit-review-modal" class="btn btn-ghost">Cancel</label>
+          <button type="submit" class="btn btn-primary">Update Review</button>
+        </div>
+      </form>
+    </div>
+    <label class="modal-backdrop" for="edit-review-modal">Close</label>
+  </div>
+
+  <!-- Confirm Delete Review Modal -->
+  <input type="checkbox" id="delete-review-modal" class="modal-toggle" />
+  <div class="modal" role="dialog">
+    <div class="modal-box bg-base-200 border border-base-300 shadow-2xl max-w-sm">
+      <h3 class="font-bold text-lg text-error flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        Delete Review
+      </h3>
+      <p class="py-3 text-sm text-base-content/80">
+        Are you sure you want to delete this review? This action cannot be undone.
+      </p>
+      <div class="modal-action">
+        <label for="delete-review-modal" class="btn btn-ghost btn-sm">Cancel</label>
+        <form action="#" method="POST">
+          <button type="submit" class="btn btn-error btn-sm">Delete</button>
+        </form>
+      </div>
+    </div>
+    <label class="modal-backdrop" for="delete-review-modal">Close</label>
+  </div>
+</body>
+</html>
